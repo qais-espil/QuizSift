@@ -56,12 +56,9 @@ def apply_styles() -> None:
         .stApp { background: #f2f7fc; }
         .block-container { max-width: 1120px; padding-top: 1.4rem; padding-bottom: 4rem; }
         [data-testid="stHeader"] { background: rgba(242, 247, 252, .9); }
-        .brand-row { display:flex; align-items:center; margin-bottom:.8rem; }
+        .brand-row { display:flex; align-items:center; margin-top:.3rem; margin-bottom:.8rem; }
         .brand { font-size:1.45rem; font-weight:800; color:#11285f; letter-spacing:-.03em; }
         .brand span { color:#28bd9f; }
-        .version-note { color:#63708a; font-size:.84rem; margin-bottom:1.1rem; }
-        .version-note strong { color:#11285f; }
-        .version-separator { color:#28a98f; font-weight:800; margin:0 .45rem; }
         .section-label { color:#263653; font-size:.83rem; font-weight:750; margin:.3rem 0; }
         .term-line { border-left:3px solid #28bd9f; padding:.65rem .85rem; margin:.45rem 0; background:#f7fbff; border-radius:0 8px 8px 0; }
         .term-line strong { color:#132452; }
@@ -74,9 +71,6 @@ def apply_styles() -> None:
         .stTabs [data-baseweb="tab-list"] { gap:.35rem; }
         .stTabs [data-baseweb="tab"] { border-radius:8px 8px 0 0; padding:0 1.2rem; }
         .stTabs [aria-selected="true"] { background:#10265e; color:white; }
-        @media(max-width: 700px) {
-          .version-note { line-height:1.45; }
-        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -126,11 +120,6 @@ st.markdown(
     """
     <div class="brand-row">
       <div class="brand">Quiz<span>Sift</span></div>
-    </div>
-    <div class="version-note">
-      <strong>Old version:</strong> T5 + BERT
-      <span class="version-separator">→</span>
-      <strong>New version:</strong> Ollama
     </div>
     """,
     unsafe_allow_html=True,
