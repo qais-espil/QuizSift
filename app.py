@@ -19,7 +19,7 @@ from quizforge.pdf_text import PdfTextError, PageText, chunk_pages, extract_pdf_
 from quizforge.questions import RANK_LABELS, build_all_papers, select_question_entries
 
 
-st.set_page_config(page_title="QuizForge", page_icon="✦", layout="wide")
+st.set_page_config(page_title="QuizSift", page_icon="✦", layout="wide")
 
 
 def secret(name: str, default: str = "") -> str:
@@ -56,20 +56,12 @@ def apply_styles() -> None:
         .stApp { background: #f2f7fc; }
         .block-container { max-width: 1120px; padding-top: 1.4rem; padding-bottom: 4rem; }
         [data-testid="stHeader"] { background: rgba(242, 247, 252, .9); }
-        .brand-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+        .brand-row { display:flex; align-items:center; margin-bottom:.8rem; }
         .brand { font-size:1.45rem; font-weight:800; color:#11285f; letter-spacing:-.03em; }
         .brand span { color:#28bd9f; }
-        .quota { font-size:.82rem; color:#63708a; }
-        .quota strong { color:#11285f; }
-        .hero-shell { background:#0b1d58; border-radius:20px; padding:1.15rem 1.4rem 5.6rem; box-shadow:0 20px 55px rgba(10,30,75,.13); }
-        .mode-row { display:flex; align-items:center; justify-content:center; gap:.35rem; color:white; font-size:.78rem; font-weight:700; }
-        .mode-label { opacity:.7; margin-right:.6rem; }
-        .mode-pill { padding:.5rem 2.1rem; border-radius:7px; background:#1b326d; }
-        .mode-pill.active { background:#28bd9f; }
-        .builder-card { margin:-4.25rem auto 0; max-width:860px; background:white; border:1px solid #e5edf7; border-radius:16px; padding:1.65rem 1.8rem; box-shadow:0 18px 45px rgba(10,30,75,.14); }
-        .eyebrow { text-transform:uppercase; letter-spacing:.12em; color:#28a98f; font-size:.72rem; font-weight:800; }
-        .builder-title { color:#132452; font-weight:800; font-size:1.55rem; margin:.15rem 0 .2rem; }
-        .builder-copy { color:#66738a; font-size:.92rem; margin-bottom:1rem; }
+        .version-note { color:#63708a; font-size:.84rem; margin-bottom:1.1rem; }
+        .version-note strong { color:#11285f; }
+        .version-separator { color:#28a98f; font-weight:800; margin:0 .45rem; }
         .section-label { color:#263653; font-size:.83rem; font-weight:750; margin:.3rem 0; }
         .term-line { border-left:3px solid #28bd9f; padding:.65rem .85rem; margin:.45rem 0; background:#f7fbff; border-radius:0 8px 8px 0; }
         .term-line strong { color:#132452; }
@@ -83,9 +75,7 @@ def apply_styles() -> None:
         .stTabs [data-baseweb="tab"] { border-radius:8px 8px 0 0; padding:0 1.2rem; }
         .stTabs [aria-selected="true"] { background:#10265e; color:white; }
         @media(max-width: 700px) {
-          .mode-pill { padding:.45rem .65rem; }
-          .hero-shell { padding-left:.7rem; padding-right:.7rem; }
-          .builder-card { padding:1.1rem; }
+          .version-note { line-height:1.45; }
         }
         </style>
         """,
@@ -135,21 +125,12 @@ apply_styles()
 st.markdown(
     """
     <div class="brand-row">
-      <div class="brand">Quiz<span>Forge</span></div>
-      <div class="quota"><strong>Ollama-powered</strong> · Your document stays in this session</div>
+      <div class="brand">Quiz<span>Sift</span></div>
     </div>
-    <div class="hero-shell">
-      <div class="mode-row">
-        <span class="mode-label">CHOOSE YOUR MODE</span>
-        <span class="mode-pill active">Standard</span>
-        <span class="mode-pill">HOTS</span>
-        <span class="mode-pill">Specialist</span>
-      </div>
-    </div>
-    <div class="builder-card">
-      <div class="eyebrow">Question paper builder</div>
-      <div class="builder-title">Turn course material into a focused quiz</div>
-      <div class="builder-copy">Ollama finds term–description pairs and writes WH questions; similarity ranking creates the answer choices.</div>
+    <div class="version-note">
+      <strong>Old version:</strong> T5 + BERT
+      <span class="version-separator">→</span>
+      <strong>New version:</strong> Ollama
     </div>
     """,
     unsafe_allow_html=True,

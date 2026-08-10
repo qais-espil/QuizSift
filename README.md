@@ -1,6 +1,11 @@
-# QuizForge
+# QuizSift
 
-QuizForge rebuilds the original notebook as a Streamlit application. It accepts a PDF or pasted text, asks Ollama to extract genuine glossary entries, presents them as `term: description`, generates WH-style questions whose answers remain the terms, and creates four multiple-choice papers using TF-IDF/cosine-similarity distractors.
+QuizSift is the new Ollama-powered version of the question-paper builder. It accepts a PDF or pasted text, asks Ollama to extract genuine glossary entries, presents them as `term: description`, generates WH-style questions whose answers remain the terms, and creates four multiple-choice papers using TF-IDF/cosine-similarity distractors.
+
+## Versions
+
+- Old version: T5 and BERT.
+- New QuizSift version: Ollama.
 
 ## What changed from the notebook
 
